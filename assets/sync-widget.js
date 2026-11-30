@@ -353,6 +353,12 @@
     const left = el('div', 'dshss-head-left')
     left.appendChild(el('span', null, '会话同步'))
     if (st?.version) left.appendChild(el('span', 'dshss-ver', 'v' + st.version))
+    if (st?.loadedVersion && st?.version && st.loadedVersion !== st.version) {
+      const badge = el('span', 'dshss-ver', '运行中 ' + st.loadedVersion + ' · 需重启')
+      badge.style.color = '#ffb74d'
+      badge.style.borderColor = '#6b5320'
+      left.appendChild(badge)
+    }
     title.appendChild(left)
     const right = el('div', 'dshss-head-right')
     const updBtn = el('button', 'dshss-icon-btn', STATE.updating ? '…' : '⟳ 更新')
