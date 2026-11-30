@@ -316,6 +316,7 @@
     if (Array.isArray(result.forked) && result.forked.length) parts.push(result.forked.length + ' 分叉')
     if (Array.isArray(result.forkBundles) && result.forkBundles.length) parts.push(result.forkBundles.length + ' fork bundle')
     if (result.deleted && Array.isArray(result.deleted.removed) && result.deleted.removed.length) parts.push(result.deleted.removed.length + ' 删除')
+    if (Array.isArray(result.plan?.problems) && result.plan.problems.length > 0) parts.push(result.plan.problems.length + ' 个读取失败')
     if (result.ok === false && result.error) return String(result.error).slice(0, 160)
     return parts.length > 0 ? parts.join('，') : '无变化'
   }
@@ -454,6 +455,13 @@
     renderList('restore', '云端已删除 · 本机仍有', restoreItems(st), (item) => {
       return { tagClass: 'over', tagText: '可恢复', meta: shortId(item.id) + ' · ' + item.events + ' 事件 · 勾选后推送会重新上传' }
     })
+
+    const pullProblems = Array.isArray(st.pull?.problems) ? st.pull.problems : []
+    if (pullProblems.length > 0) {
+      const first = String(pullProblems[0]?.error ?? '').slice(0, 120)
+      panel.appendChild(el('div', 'dshss-msg dshss-err',
+        '拉取受阻：' + pullProblems.length + ' 个会话无法读取（多半正在 DSH 中打开）→ 关闭它们后重试。' + (first ? ' 原因：' + first : '')))
+    }
 
     const forkedNow = Array.isArray(st.push?.forked) ? st.push.forked : []
     if (forkedNow.length > 0) {
