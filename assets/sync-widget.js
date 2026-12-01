@@ -466,7 +466,7 @@
     if (pullProblems.length > 0) {
       const first = String(pullProblems[0]?.error ?? '').slice(0, 120)
       panel.appendChild(el('div', 'dshss-msg dshss-err',
-        '拉取受阻：' + pullProblems.length + ' 个会话无法读取（多半正在 DSH 中打开）→ 关闭它们后重试。' + (first ? ' 原因：' + first : '')))
+        '拉取受阻：' + pullProblems.length + ' 个会话无法更新（多半正在 DSH 中打开）→ 按提示处理后重试。' + (first ? ' 原因：' + first : '')))
     }
 
     const forkedNow = Array.isArray(st.push?.forked) ? st.push.forked : []
