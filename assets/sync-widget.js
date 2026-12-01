@@ -316,7 +316,8 @@
     if (Array.isArray(result.forked) && result.forked.length) parts.push(result.forked.length + ' 分叉')
     if (Array.isArray(result.forkBundles) && result.forkBundles.length) parts.push(result.forkBundles.length + ' fork bundle')
     if (result.deleted && Array.isArray(result.deleted.removed) && result.deleted.removed.length) parts.push(result.deleted.removed.length + ' 删除')
-    if (Array.isArray(result.plan?.problems) && result.plan.problems.length > 0) parts.push(result.plan.problems.length + ' 个读取失败')
+    if (Array.isArray(result.queued) && result.queued.length > 0) parts.push(result.queued.length + ' 个已排队（重启后自动更新）')
+    else if (Array.isArray(result.plan?.problems) && result.plan.problems.length > 0) parts.push(result.plan.problems.length + ' 个读取失败')
     if (result.ok === false && result.error) return String(result.error).slice(0, 160)
     return parts.length > 0 ? parts.join('，') : '无变化'
   }
@@ -467,6 +468,10 @@
       const first = String(pullProblems[0]?.error ?? '').slice(0, 120)
       panel.appendChild(el('div', 'dshss-msg dshss-err',
         '拉取受阻：' + pullProblems.length + ' 个会话无法更新（多半正在 DSH 中打开）→ 按提示处理后重试。' + (first ? ' 原因：' + first : '')))
+    }
+
+    if ((st.pendingUpdates ?? 0) > 0) {
+      panel.appendChild(el('div', 'dshss-hint', '已排队 ' + st.pendingUpdates + ' 个会话：下次启动 DSH 时自动完成更新，无需手动拉取'))
     }
 
     const forkedNow = Array.isArray(st.push?.forked) ? st.push.forked : []
