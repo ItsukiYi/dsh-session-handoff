@@ -316,6 +316,7 @@
     if (Array.isArray(result.forked) && result.forked.length) parts.push(result.forked.length + ' 分叉')
     if (Array.isArray(result.forkBundles) && result.forkBundles.length) parts.push(result.forkBundles.length + ' fork bundle')
     if (result.deleted && Array.isArray(result.deleted.removed) && result.deleted.removed.length) parts.push(result.deleted.removed.length + ' 删除')
+    if (result.syncWarning) parts.push('离线（使用本地 bundle）')
     if (Array.isArray(result.queued) && result.queued.length > 0) parts.push(result.queued.length + ' 个已排队（重启后自动更新）')
     else if (Array.isArray(result.plan?.problems) && result.plan.problems.length > 0) parts.push(result.plan.problems.length + ' 个读取失败')
     if (result.ok === false && result.error) return String(result.error).slice(0, 160)
